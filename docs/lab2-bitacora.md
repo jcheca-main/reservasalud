@@ -6,45 +6,111 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 ## Sesión 1 (Partes 0 a C)
 
     ### Qué hice
-    - Comprobé el entorno y publiqué el repositorio `jcheca-main/reservasalud`.
-    - Protegí `main`, activé Dependabot y las opciones de seguridad.
-    - Arranqué PostgreSQL, Mailpit y la API.
+    - Comprobé el entorno en Ubuntu/WSL2: Python, Git, GitHub CLI, VS Code, Docker, Docker Compose y Make.
+    - Publiqué `jcheca-main/reservasalud` en GitHub, conservando el historial y la etiqueta `lab2-inicio`.
+    - Protegí `main` con el ruleset `main protegida`, que exige PR y bloquea los push directos.
+    - Activé Dependabot y las opciones de seguridad del repositorio.
+    - Preparé la declaración de uso de IA y la carpeta de evidencias.
+    - Arranqué la API, PostgreSQL y Mailpit con Docker Compose.
+    - Reservé citas, consulté el historial y comprobé los avisos capturados por Mailpit.
 
     ### Qué medí y probé
-    - Versiones: Python 3.12.3, Git 2.43.0, Docker 29.8.1, Compose 5.5.1 y Make 4.3.
-    - E1 registra las versiones; E2 demuestra que GitHub bloquea un push directo a `main`; E2b registra el ruleset activo.
-    - Reservé citas de cardiología y dermatología: la API respondió 201, el historial mostró las citas y Mailpit capturó los avisos.
-    - Probé tres errores: especialidad desconocida, teléfono inválido y fecha pasada. Cada solicitud respondió 422.
+    - Versiones: Python 3.12.3, Git 2.43.0, GitHub CLI 2.106.0, VS Code 1.148.0, Docker 29.8.1, Compose 5.5.1 y GNU Make 4.3.
+    - PostgreSQL y Mailpit quedaron saludables; la API quedó activa.
+    - La cita de cardiología respondió 201 y terminó 45 minutos después de su inicio.
+    - La cita de dermatología respondió 201 y apareció en el historial; terminó 30 minutos después.
+    - Mailpit capturó los avisos de reserva. Son mensajes de correo que simulan SMS; no se envían a móviles reales.
+    - Tres solicitudes inválidas respondieron 422:
+    - Especialidad desconocida: `Especialidad desconocida`.
+    - Teléfono no válido: `Teléfono no válido`.
+    - Fecha pasada: `No se puede reservar en el pasado`.
+
+    ### Reglas observadas en el código heredado
+
+    **Reservar**
+    - Especialidad desconocida: 422, `Especialidad desconocida`.
+    - Faltan paciente o teléfono: 422, `Faltan datos del paciente`.
+    - Teléfono no válido: 422, `Teléfono no válido`.
+    - Fecha inválida: 422, `Fecha no válida`.
+    - Fecha pasada: 422, `No se puede reservar en el pasado`.
+    - Fin de semana: 422, `La consulta no abre en fin de semana`.
+    - Inicio fuera de intervalos de 15 minutos o con segundos: 422, `Las citas empiezan cada 15 minutos`.
+    - Fuera del horario de 08:00 a 19:30: 422, `Fuera del horario de consulta`.
+    - Sin profesionales libres: 409, `No hay profesionales libres`.
+
+    **Cancelar**
+    - Cita inexistente: 404, `La cita no existe`.
+    - Cita ya cancelada: 409, `La cita ya estaba cancelada`.
+    - Cita pasada: 409, `La cita ya ha pasado`.
+    - Menos de 24 horas de antelación: 409, `Solo se puede cancelar con 24 horas de antelación`.
 
     ### Mapa de componentes
-    Navegador o curl → `main.py` / FastAPI → `ServicioCitas`
-    `ServicioCitas` → PostgreSQL
-    `ServicioCitas` → SMTP / Mailpit
-    `ServicioCitas` → reloj del sistema
+    - Navegador o curl → `main.py` / FastAPI → `ServicioCitas`.
+    - `ServicioCitas` → PostgreSQL.
+    - `ServicioCitas` → SMTP / Mailpit.
+    - `ServicioCitas` → reloj del sistema.
+    - Hay tres dependencias externas directas desde `ServicioCitas`, lo que dificulta probarlo de manera aislada.
+
+    ### Línea base de SonarQube Cloud en main
+    - Project key: `jcheca-main_reservasalud`.
+    - Líneas de código: 622.
+    - Deuda técnica: 89 minutos.
+    - Ratio de deuda: 0,5 %; rating de mantenibilidad A.
+    - Vulnerabilidades: 9.
+    - Security hotspots: 0.
+    - Duplicación: 0,0 %.
+    - Incidencias de mantenibilidad en Overview: [añadir el número cuando lo consulte].
+
+    ### Complejidad y Ruff
+    - `ruff check src` encontró un B904 en `servicio_citas.py`, al convertir una fecha inválida.
+    - El cálculo manual de `cancelar` fue P = 4 y V(G) = 5; coincide con Ruff.
+    - Ruff informó: `crear_tablas` = 3, `reservar` = 13, `cancelar` = 5 e `historial` = 2.
+    - La propuesta de umbral para código nuevo queda pendiente de confirmar.
+
+    ### Historial y hotspots
+    - `servicio_citas.py`: 10 cambios; suma de V(G) = 24; puntuación = 240.
+    - `main.py`: 3 cambios; suma de V(G) = 5; puntuación = 15.
+    - `servicio_citas.py` puntúa 16 veces más que `main.py`.
+    - Marta Ruiz hizo 8 de los 10 cambios de `servicio_citas.py` (80 %); esto indica riesgo de concentración de conocimiento.
+    - 4 de los 15 mensajes de commit originales siguen Conventional Commits.
+
+    ### Deuda técnica
+    - Cálculo: 89 / (30 × 622) × 100 = 0,477 %, que redondea a 0,5 %.
+    - La calificación A indica una proporción baja de deuda estimada, pero no refleja por sí sola la complejidad, las dependencias externas ni la concentración de cambios.
+
+    ### Vulnerabilidad SQL
+    - La consulta normal del historial devolvió la cita del teléfono solicitado.
+    - La consulta manipulada devolvió las citas de los tres teléfonos de prueba.
+    - SonarQube Cloud detectó `SQL Injection via HTTP request in ServicioCitas.historial()` como Security/Blocker.
+    - Abrí un borrador privado del aviso con severidad High; no lo publiqué. La propuesta de plazo es 7 días.
+    - La corrección del SQL queda para la Parte E, después de escribir una prueba de regresión.
 
     ### Incidencias y resolución
-    - Corregí un JSON inválido y usé los puertos configurados en el proyecto: API 18000 y Mailpit 18025.
+    - Corregí un JSON inválido y utilicé los puertos definidos por `compose.yaml`: API 18000 y Mailpit 18025.
+    - La guía muestra otros puertos; comprobé los puertos reales en la configuración del proyecto.
+
+    ### Evidencias
+    - E1, E2, E2b y E3 están fusionadas en `main`.
+    - E4 y E5 están guardadas en la rama `docs/diagnostico-linea-base`, pendientes de commit y PR.
+
+    ### Pendiente
+    - Consultar el número de incidencias de mantenibilidad en Overview.
+    - Confirmar el umbral propuesto para la complejidad del código nuevo.
+    - Confirmar y fusionar el PR de diagnóstico.
+    - Invitar al compañero revisor cuando tenga su usuario de GitHub.
+
+    ### Diagnóstico de la Parte C
+
+    - SonarQube Cloud, en `main`: 622 líneas, 89 minutos de deuda técnica, ratio 0,5 %, rating A, 9 vulnerabilidades, 0 security hotspots y 0 % de duplicación.
+    - Incidencias de mantenibilidad mostradas en Overview: pendiente de consultar.
+    - `ruff check src` encontró un B904 en `servicio_citas.py`.
+    - Ruff C901: `crear_tablas` = 3, `reservar` = 13, `cancelar` = 5, `historial` = 2. Para `cancelar`, el cálculo manual fue P = 4 y V(G) = 5.
+    - Hotspot: `servicio_citas.py`, 10 cambios × suma V(G) 24 = 240. `main.py`, 3 × 5 = 15. Marta Ruiz hizo 8 de los 10 cambios del servicio (80 %). Cuatro de los 15 commits originales siguen Conventional Commits.
+    - Ratio de deuda: 89 / (30 × 622) × 100 = 0,477 %, que redondea a 0,5 %.
+    - La prueba de SQL mostró que una consulta manipulada al historial devuelve las citas de los tres pacientes de prueba. SonarQube la marca Security/Blocker. Se creó un borrador privado del aviso con severidad High, sin publicarlo.
+    - E4 y E5 están guardadas en esta rama; quedan pendientes de commit y PR.
+
     
-    ### Reglas del código heredado
-
-        **Reservar**
-        - Especialidad desconocida: 422, «Especialidad desconocida».
-        - Faltan paciente o teléfono: 422, «Faltan datos del paciente».
-        - Teléfono no válido: 422, «Teléfono no válido».
-        - Fecha no válida: 422, «Fecha no válida».
-        - Fecha en el pasado: 422, «No se puede reservar en el pasado».
-        - Fin de semana: 422, «La consulta no abre en fin de semana».
-        - Inicio fuera de intervalos de 15 minutos o con segundos: 422, «Las citas empiezan cada 15 minutos».
-        - Fuera del horario: 422, «Fuera del horario de consulta».
-        - Sin profesionales libres: 409, «No hay profesionales libres».
-
-        **Cancelar**
-        - Cita inexistente: 404, «La cita no existe».
-        - Cita ya cancelada: 409, «La cita ya estaba cancelada».
-        - Cita pasada: 409, «La cita ya ha pasado».
-        - Menos de 24 horas de antelación: 409, «Solo se puede cancelar con 24 horas de antelación».
-
-
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
