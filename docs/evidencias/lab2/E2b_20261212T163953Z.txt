@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E011 · repo=jcheca-main/reservasalud · rama=main · commit=209b801 · hora=2026-12-12T16:39:53Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":29368471,"name":"main protegida","target":"branch","source_type":"Repository","source":"jcheca-main/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5ZDXTDzgHAIJc","_links":{"self":{"href":"https://api.github.com/repos/jcheca-main/reservasalud/rulesets/29368471"},"html":{"href":"https://github.com/jcheca-main/reservasalud/rules/29368471"}},"created_at":"2026-12-12T16:41:13.788+01:00","updated_at":"2026-12-12T16:41:13.812+01:00"}]
+== CÓDIGO DE SALIDA: 0

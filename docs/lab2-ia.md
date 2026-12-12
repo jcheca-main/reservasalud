@@ -1,0 +1,24 @@
+He leído la política de uso de IA de la asignatura.
+
+# Declaración de uso de IA · Lab 2 · E011
+
+He utilizado la IA como tutor, para que me explique que voy haciendo. 
+
+<!--
+Si usáis IA: borrad la línea «No he usado IA.» y copiad el bloque de abajo una vez por cada uso,
+numerando las entradas (## Entrada 1, ## Entrada 2…). La entrada de ejemplo sin tocar no cuenta.
+Los siete campos son obligatorios; si fue solo como tutor o para la ortografía, escribid
+«no aplica» en «Código recibido» y en «Evidencia de ejecución».
+-->
+
+<!--
+## Entrada 1
+
+- **Herramienta:** ChatGPT/Codex.
+- **Prompt (literal, copiado tal cual):** Buenas, te paso ese laboratorio, vamos a ir haciendolo juntos y me vas explicando cada cosa que tenga que ir haciendo y no me hagas nada tu, lo quiero hacer yo completamente casi todo. Aqui te dejo los ficheros que me ha proporcionado el profesor. 
+- **Código recibido:** no aplica; lo utilicé como tutor y no recibí código fuente para la aplicación.
+- **Dónde lo usé:** Lab 2, orientación para avanzar por las instrucciones y ejecutar los pasos iniciales de la Parte A.
+- **Propósito:** entender y completar la práctica paso a paso.
+- **Qué hace:** desglosa las instrucciones, explica los comandos y ayuda a interpretar sus salidas. Yo revisé y ejecuté los comandos.
+- **Evidencia de ejecución:** no aplica; fue tutoría, sin código generado para la aplicación.
+-->
