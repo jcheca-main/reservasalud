@@ -1,0 +1,32 @@
+== EVIDENCIA E7a · alumno=E011 · repo=jcheca-main/reservasalud · rama=evidencia/sqli-rojo · commit=f59f133 · hora=2026-12-14T17:04:52Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL en rojo antes de corregir
+== ORDEN: python -m pytest -m caracterizacion -q tests/caracterizacion/test_seguridad_historial.py
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_historial_no_expone_citas_con_telefono_manipulado ____________
+
+cliente = <starlette.testclient.TestClient object at 0x76b19cd02cc0>
+
+    def test_historial_no_expone_citas_con_telefono_manipulado(cliente):
+        reserva = cliente.post(
+            "/citas",
+            json=solicitud(telefono="600111111"),
+        )
+        assert reserva.status_code == 201
+    
+        historial = cliente.get("/pacientes/x'%20OR%20'1'='1/citas")
+    
+        assert historial.status_code == 200
+>       assert historial.json() == []
+E       AssertionError: assert [{'id': 1, 'p...:00:00', ...}] == []
+E         
+E         Left contains one more item: {'id': 1, 'profesional': 'Dr. Pablo Santos', 'especialidad': 'dermatologia', 'inicio': '2026-12-21T10:00:00', ...}
+E         Use -v to get more diff
+
+tests/caracterizacion/test_seguridad_historial.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/caracterizacion/test_seguridad_historial.py::test_historial_no_expone_citas_con_telefono_manipulado
+1 failed in 3.74s
+
+== CÓDIGO DE SALIDA: 1

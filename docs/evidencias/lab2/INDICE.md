@@ -9,4 +9,5 @@
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261212T174404Z.txt](E4_20261212T174404Z.txt) | `5a62bbc` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261212T180313Z.txt](E5_20261212T180313Z.txt) | `5a62bbc` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261214T164418Z.txt](E6_20261214T164418Z.txt) | `ab27510` |  |
+| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261214T170452Z.txt](E7a_20261214T170452Z.txt) | `f59f133` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261214T164720Z.txt](E7b_20261214T164720Z.txt) | `ab27510` |  |

@@ -125,6 +125,7 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - La prueba contra SQLi falló antes de parametrizar la consulta. Después, el test de seguridad pasó con la consulta parametrizada; la suite completa también pasó.
     - E6: `docs/evidencias/lab2/E6_20261214T164418Z.txt` (33 casos pasados). E7b: `docs/evidencias/lab2/E7b_20261214T164720Z.txt` (prueba de seguridad pasada).
     - El fallo se observó antes de la corrección, pero no se guardó entonces con el script como E7a; queda pendiente esa evidencia.
+    - Recuperé E7a ejecutando la prueba contra el commit vulnerable `f59f133` en una rama temporal; quedó registrada con código de salida 1. Se generó después de fusionar la PR #11, así que no forma parte de aquella PR original.
     - La corrección y su test se fusionaron juntos en la PR #11 antes de completar la suite, aunque la guía ordena separar esos cambios. Las pruebas restantes se guardaron en el commit `ab27510`, rama `test/caracterizacion-completa`.
 
 
