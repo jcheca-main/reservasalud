@@ -1,0 +1,8 @@
+== EVIDENCIA E6 · alumno=E011 · repo=jcheca-main/reservasalud · rama=test/regresion-sqli-historial · commit=4a14ac4 · hora=2026-12-14T16:11:45Z
+== QUÉ DEMUESTRA: Regresión SQLi: consulta parametrizada; suite completa
+== ORDEN: python -m pytest -q
+
+..                                                                       [100%]
+2 passed in 4.10s
+
+== CÓDIGO DE SALIDA: 0
