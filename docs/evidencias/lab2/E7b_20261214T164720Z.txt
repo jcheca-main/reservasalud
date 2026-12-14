@@ -1,0 +1,8 @@
+== EVIDENCIA E7b · alumno=E011 · repo=jcheca-main/reservasalud · rama=test/caracterizacion-completa · commit=ab27510 · hora=2026-12-14T16:47:20Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL en verde tras la consulta parametrizada
+== ORDEN: python -m pytest -m caracterizacion -q tests/caracterizacion/test_seguridad_historial.py
+
+.                                                                        [100%]
+1 passed in 3.63s
+
+== CÓDIGO DE SALIDA: 0

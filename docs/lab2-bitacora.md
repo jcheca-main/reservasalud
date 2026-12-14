@@ -100,7 +100,6 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Invitar al compañero revisor cuando tenga su usuario de GitHub.
 
     ### Diagnóstico de la Parte C
-
     - SonarQube Cloud, en `main`: 622 líneas, 89 minutos de deuda técnica, ratio 0,5 %, rating A, 9 vulnerabilidades, 0 security hotspots y 0 % de duplicación.
     - Incidencias de mantenibilidad mostradas en Overview: pendiente de consultar.
     - `ruff check src` encontró un B904 en `servicio_citas.py`.
@@ -114,20 +113,20 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 ## Sesión 2 (Partes D a F)
 
     ### Parte D: Plan de ACS y decisión arquitectónica
-
     - Preparé el Plan de ACS v0.1 en `docs/quality/PLAN-ACS.md`, con requisitos de calidad, marco normativo, estrategia de pruebas, gates y riesgos.
     - Documenté la propuesta de arquitectura hexagonal por etapas en `docs/adr/0001-arquitectura-hexagonal.md`. El ADR queda en estado `propuesta`.
     - Registré el trabajo en la incidencia #8. La Pull Request se fusionó en `main` y actualicé la rama local.
 
-    ### Parte E: corrección de inyección SQL en el historial
-
-    - Creé la incidencia #10 y la rama `test/regresion-sqli-historial`.
-    - Añadí `tests/caracterizacion/test_seguridad_historial.py`, que intenta consultar citas ajenas con un teléfono manipulado.
-    - La primera ejecución reprodujo la vulnerabilidad: el historial devolvió la cita de prueba.
-    - Parametricé la consulta de `historial` con `:telefono`, evitando interpolar el dato en el SQL.
-    - Tras la corrección, la prueba de regresión pasó y la suite completa terminó con 2 pruebas pasadas.
-    - Evidencia: `docs/evidencias/lab2/E6_20261214T160355Z.txt`.
-    - El código y el test todavía están sin commit. La evidencia E6 se capturó antes del commit de la corrección; habrá que regenerarla después del commit para que registre ese commit.
+    ### Parte E: red de seguridad y corrección SQLi
+    - Añadí pruebas para reservas (`test_reservar.py`, 12 casos), horario (`test_horario.py`, 12 casos) y cancelación e historial (`test_cancelar_historial.py`, 7 casos).
+    - La suite de caracterización completa terminó con 33 casos pasados, por encima del mínimo de 25.
+    - La prueba de 24 horas para cancelar no puede ser determinista mientras el servicio consulta `datetime.now()`. Se deja anotado para tratarlo al introducir un reloj inyectable en la Parte G.
+    - La prueba de las 10:00 y 10:15 observó que el mismo profesional recibe ambas citas de cardiología, aunque se solapan. Abrí el Issue #12 y no corregí ese comportamiento.
+    - La prueba contra SQLi falló antes de parametrizar la consulta. Después, el test de seguridad pasó con la consulta parametrizada; la suite completa también pasó.
+    - E6: `docs/evidencias/lab2/E6_20261214T164418Z.txt` (33 casos pasados). E7b: `docs/evidencias/lab2/E7b_20261214T164720Z.txt` (prueba de seguridad pasada).
+    - El fallo se observó antes de la corrección, pero no se guardó entonces con el script como E7a; queda pendiente esa evidencia.
+    - Recuperé E7a ejecutando la prueba contra el commit vulnerable `f59f133` en una rama temporal; quedó registrada con código de salida 1. Se generó después de fusionar la PR #11, así que no forma parte de aquella PR original.
+    - La corrección y su test se fusionaron juntos en la PR #11 antes de completar la suite, aunque la guía ordena separar esos cambios. Las pruebas restantes se guardaron en el commit `ab27510`, rama `test/caracterizacion-completa`.
 
 
 
