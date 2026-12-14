@@ -113,6 +113,24 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     
 ## Sesión 2 (Partes D a F)
 
+    ### Parte D: Plan de ACS y decisión arquitectónica
+
+    - Preparé el Plan de ACS v0.1 en `docs/quality/PLAN-ACS.md`, con requisitos de calidad, marco normativo, estrategia de pruebas, gates y riesgos.
+    - Documenté la propuesta de arquitectura hexagonal por etapas en `docs/adr/0001-arquitectura-hexagonal.md`. El ADR queda en estado `propuesta`.
+    - Registré el trabajo en la incidencia #8. La Pull Request se fusionó en `main` y actualicé la rama local.
+
+    ### Parte E: corrección de inyección SQL en el historial
+
+    - Creé la incidencia #10 y la rama `test/regresion-sqli-historial`.
+    - Añadí `tests/caracterizacion/test_seguridad_historial.py`, que intenta consultar citas ajenas con un teléfono manipulado.
+    - La primera ejecución reprodujo la vulnerabilidad: el historial devolvió la cita de prueba.
+    - Parametricé la consulta de `historial` con `:telefono`, evitando interpolar el dato en el SQL.
+    - Tras la corrección, la prueba de regresión pasó y la suite completa terminó con 2 pruebas pasadas.
+    - Evidencia: `docs/evidencias/lab2/E6_20261214T160355Z.txt`.
+    - El código y el test todavía están sin commit. La evidencia E6 se capturó antes del commit de la corrección; habrá que regenerarla después del commit para que registre ese commit.
+
+
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
