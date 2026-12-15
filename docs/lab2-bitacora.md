@@ -128,8 +128,23 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Recuperé E7a ejecutando la prueba contra el commit vulnerable `f59f133` en una rama temporal; quedó registrada con código de salida 1. Se generó después de fusionar la PR #11, así que no forma parte de aquella PR original.
     - La corrección y su test se fusionaron juntos en la PR #11 antes de completar la suite, aunque la guía ordena separar esos cambios. Las pruebas restantes se guardaron en el commit `ab27510`, rama `test/caracterizacion-completa`.
 
+    ### Parte F: revisión estructural y revisión con IA
+    - Preparé `docs/revision-estructural.md` con ayuda de IA; esa ayuda está declarada en `docs/lab2-ia.md`. Por tanto, la revisión estructural no fue independiente.
+    - Guardé la revisión completa de IA en `docs/evidencias/lab2/E8_revision-ia.md`.
+    - Audité diez observaciones y las contrasté con el código, las pruebas y las evidencias. Clasifiqué como discutibles los riesgos de concurrencia y el impacto del patrón N+1, que no medimos ni reproducimos.
+    - F.4 no se realizará por decisión del estudiante; queda fuera del trabajo entregado.
+
 
 
 ## Sesión 3 (Partes G y H)
+
+    ### Parte G: refactorización hexagonal y pruebas unitarias
+    - Añadí modelos y puertos de dominio, casos de uso para reservar, cancelar y consultar el historial, y adaptadores para SQL, SMTP y reloj.
+    - Creé la raíz de composición de la API para poder inyectar dependencias reales o dobles de prueba y traducir errores del dominio a respuestas HTTP.
+    - Retiré `servicio_citas.py` después de pasar las 33 pruebas de caracterización.
+    - Añadí pruebas unitarias con repositorio en memoria, notificador espía y reloj fijo. Pasan 11 pruebas, incluidas las traducciones HTTP 404 y 422.
+    - Medición E10a: en cinco ejecuciones, las 33 pruebas de caracterización promediaron 7,251 s (219,7 ms por prueba); las 11 unitarias promediaron 0,041 s (3,7 ms por prueba).
+    - Medición E10b: con `docker ps` vacío, las 11 pruebas unitarias pasaron en 0,51 s.
+
 
 ## Sesión 4 (Partes I y J)
