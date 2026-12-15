@@ -2,7 +2,7 @@ He leído la política de uso de IA de la asignatura.
 
 # Declaración de uso de IA · Lab 2 · E011
 
-He utilizado la IA como tutor, para que me explique que voy haciendo. 
+He utilizado la IA como tutor, para que me explique que voy haciendo.
 
 <!--
 Si usáis IA: borrad la línea «No he usado IA.» y copiad el bloque de abajo una vez por cada uso,
@@ -14,7 +14,7 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 ## Entrada 1
 
 - **Herramienta:** ChatGPT/Codex.
-- **Prompt (literal, copiado tal cual):** Buenas, te paso ese laboratorio, vamos a ir haciendolo juntos y me vas explicando cada cosa que tenga que ir haciendo y no me hagas nada tu, lo quiero hacer yo completamente casi todo. Aqui te dejo los ficheros que me ha proporcionado el profesor. 
+- **Prompt (literal, copiado tal cual):** Buenas, te paso ese laboratorio, vamos a ir haciendolo juntos y me vas explicando cada cosa que tenga que ir haciendo y no me hagas nada tu, lo quiero hacer yo completamente casi todo. Aqui te dejo los ficheros que me ha proporcionado el profesor.
 - **Código recibido:** no aplica; lo utilicé como tutor y no recibí código fuente para la aplicación.
 - **Dónde lo usé:** Lab 2, orientación para avanzar por las instrucciones y ejecutar los pasos iniciales de la Parte A.
 - **Propósito:** entender y completar la práctica paso a paso.
@@ -43,3 +43,14 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Propósito:** documentar por qué se usan contratos ejecutables para proteger la arquitectura, qué alternativas se consideraron y qué riesgos se aceptan.
 - **Qué hace:** propone una redacción para el contexto, las opciones, la decisión y sus consecuencias. Revisé el borrador y comprobé que coincide con la configuración de `pyproject.toml` y las evidencias E11a y E11b.
 - **Evidencia de ejecución:** `docs/adr/0002-arquitectura-como-prueba.md`; evidencias E11a y E11b en `docs/evidencias/lab2/`.
+
+
+## Entrada 4
+
+- **Herramienta:** ChatGPT/Codex.
+- **Prompt (literal, copiado tal cual):** No tengo ni idea de como hacer la Parte I, me puedes ayudar para poder realizarla.
+- **Código recibido:** no aplica; recibí un borrador de ADR en Markdown, no código de la aplicación.
+- **Dónde lo usé:** Parte I.4 del Lab 2, en `docs/adr/0003-eliminar-python-multipart.md`.
+- **Propósito:** documentar la decisión de retirar una dependencia no utilizada que Trivy identificó con vulnerabilidades altas.
+- **Qué hace:** propone el contexto, las opciones, la decisión y sus consecuencias. Contrasté el borrador con la búsqueda de usos en `src/`, el resultado de Trivy y las pruebas.
+- **Evidencia de ejecución:** `docs/adr/0003-eliminar-python-multipart.md` y `docs/evidencias/lab2/E13a_20261215T175356Z.txt`.

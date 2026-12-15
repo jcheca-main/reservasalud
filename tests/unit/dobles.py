@@ -5,7 +5,6 @@ from datetime import datetime
 
 from citas_api.dominio.modelos import Cita, Profesional
 
-
 PROFESIONALES = [
     Profesional(1, "Dra. Lucía Ferrer", "cardiologia"),
     Profesional(2, "Dr. Andrés Molina", "cardiologia"),

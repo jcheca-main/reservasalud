@@ -109,7 +109,7 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - La prueba de SQL mostró que una consulta manipulada al historial devuelve las citas de los tres pacientes de prueba. SonarQube la marca Security/Blocker. Se creó un borrador privado del aviso con severidad High, sin publicarlo.
     - E4 y E5 están guardadas en esta rama; quedan pendientes de commit y PR.
 
-    
+
 ## Sesión 2 (Partes D a F)
 
     ### Parte D: Plan de ACS y decisión arquitectónica
@@ -153,3 +153,12 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Documenté en ADR-0002 la decisión de usar import-linter, las alternativas consideradas y el riesgo de excepciones injustificadas.
 
 ## Sesión 4 (Partes I y J)
+
+    ### Parte I: gates G0, G1 y G2
+    - Activé G0 con pre-commit. La primera ejecución corrigió formato y finales de línea; la segunda pasó todos los hooks, incluido import-linter.
+    - Configuré Semgrep, el workflow de GitHub Actions y SonarQube Cloud. Guardé el token de Sonar como secreto `SONAR_TOKEN` del repositorio.
+    - En la PR #23, Build, Semgrep, SonarQube y SonarCloud pasaron. Trivy bloqueó el cambio al detectar cuatro vulnerabilidades altas en `python-multipart==0.0.17`; guardé el resultado como E13a.
+    - Comprobé que el código no usa `python-multipart` y que ningún paquete instalado depende de él. Lo eliminé de `requirements.in`, regeneré `requirements.txt` y desinstalé el paquete.
+    - Después de retirarlo, la suite completa pasó: 44 pruebas en 3,52 s. Documenté la decisión en ADR-0003.
+    - Tras eliminar la dependencia, los cinco checks de la PR #23 pasaron; guardé el resultado como E13b.
+    - Añadí `.github/CODEOWNERS` con `@jcheca-main` como propietario. Por indicación del profesor, no activé aprobaciones obligatorias de un revisor; el ruleset mantiene la protección mediante PR.

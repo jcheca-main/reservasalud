@@ -6,7 +6,6 @@ from sqlalchemy import Engine, text
 
 from citas_api.dominio.modelos import Cita, Profesional
 
-
 PROFESIONALES = [
     ("Dra. Lucía Ferrer", "cardiologia"),
     ("Dr. Andrés Molina", "cardiologia"),
@@ -69,9 +68,7 @@ class RepositorioCitasSQL:
                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')"
                 )
             )
-            cantidad = conn.execute(
-                text("SELECT count(*) FROM profesionales")
-            ).scalar_one()
+            cantidad = conn.execute(text("SELECT count(*) FROM profesionales")).scalar_one()
             if cantidad == 0:
                 for nombre, especialidad in PROFESIONALES:
                     conn.execute(
@@ -150,10 +147,7 @@ class RepositorioCitasSQL:
             resultado = []
             for fila in filas:
                 profesional = conn.execute(
-                    text(
-                        "SELECT id, nombre, especialidad FROM profesionales"
-                        " WHERE id = :id"
-                    ),
+                    text("SELECT id, nombre, especialidad FROM profesionales WHERE id = :id"),
                     {"id": fila.profesional_id},
                 ).one()
                 resultado.append(

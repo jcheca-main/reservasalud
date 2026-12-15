@@ -96,9 +96,7 @@ def test_texto_exacto_del_sms_de_confirmacion(cliente, buzon_sms):
         ),
     ],
 )
-def test_datos_no_validos_devuelven_422_sin_sms(
-    cliente, buzon_sms, cambios, detalle
-):
+def test_datos_no_validos_devuelven_422_sin_sms(cliente, buzon_sms, cambios, detalle):
     r = cliente.post("/citas", json=solicitud(**cambios))
 
     assert r.status_code == 422

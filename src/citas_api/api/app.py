@@ -19,7 +19,6 @@ from citas_api.dominio.errores import (
 from citas_api.dominio.modelos import DURACIONES, Cita
 from citas_api.dominio.puertos import Notificador, Reloj, RepositorioCitas
 
-
 ESTADOS_HTTP = {
     DatosNoValidos: 422,
     SinDisponibilidad: 409,

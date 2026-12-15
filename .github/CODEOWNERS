@@ -1,0 +1,8 @@
+# G3 - Propietario del código de ReservaSalud.
+# En este laboratorio, el profesor ha eximido la revisión por compañero.
+*                   @jcheca-main
+
+# Archivos de calidad y configuración de los gates.
+/docs/quality/      @jcheca-main
+/.github/           @jcheca-main
+/pyproject.toml     @jcheca-main
