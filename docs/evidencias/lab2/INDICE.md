@@ -12,6 +12,9 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261214T170452Z.txt](E7a_20261214T170452Z.txt) | `f59f133` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261214T164720Z.txt](E7b_20261214T164720Z.txt) | `ab27510` |  |
 | E8 | Revisión de código con IA y auditoría | [E8_revision-ia.md](E8_revision-ia.md) | `ca58048` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261215T192759Z.txt](E9_20261215T192759Z.txt) | `2e8c6de` |  |
+| E9 | Historial de la refactorización y caracterización en verde | [E9_20261215T192859Z.txt](E9_20261215T192859Z.txt) | `2e8c6de` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261215T192859Z.txt](E9_20261215T192859Z.txt) | `2e8c6de` | [PR #18](https://github.com/jcheca-main/reservasalud/pull/18) |
 | E10a | Medición de cinco ejecuciones con servicios activos | [E10a_20261215T133511Z.txt](E10a_20261215T133511Z.txt) | `5d69638` |  |
 | E10b | Suite unitaria con servicios apagados | [E10b_20261215T133724Z.txt](E10b_20261215T133724Z.txt) | `5d69638` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261215T165129Z.txt](E11a_20261215T165129Z.txt) | `1e42ed4` |  |
