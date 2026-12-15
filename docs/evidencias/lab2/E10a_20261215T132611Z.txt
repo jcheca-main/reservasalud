@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E011 · repo=jcheca-main/reservasalud · rama=refactor/puertos-adaptadores · commit=68ef831 · hora=2026-12-15T13:26:11Z
+== QUÉ DEMUESTRA: Medición de cinco ejecuciones con servicios activos
+== ORDEN: bash scripts/medir_suites.sh
+
+33 passed, 11 deselected in 11.02s
+33 passed, 11 deselected in 9.44s
+33 passed, 11 deselected in 9.68s
+33 passed, 11 deselected in 10.39s
+33 passed, 11 deselected in 10.28s
+11 passed, 33 deselected in 1.01s
+11 passed, 33 deselected in 0.87s
+11 passed, 33 deselected in 0.86s
+11 passed, 33 deselected in 0.66s
+11 passed, 33 deselected in 0.58s
+car 33 pruebas · media 8.966 s · 271.7 ms/prueba
+uni 11 pruebas · media 0.04 s · 3.6 ms/prueba
+
+== CÓDIGO DE SALIDA: 0
