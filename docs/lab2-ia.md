@@ -11,7 +11,6 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 «no aplica» en «Código recibido» y en «Evidencia de ejecución».
 -->
 
-<!--
 ## Entrada 1
 
 - **Herramienta:** ChatGPT/Codex.
@@ -35,5 +34,12 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Evidencia de ejecución:** `docs/revision-estructural.md`.
 
 
+## Entrada 3
 
--->
+- **Herramienta:** ChatGPT/Codex.
+- **Prompt (literal, copiado tal cual):** me podrias ayudar un pco con la parte H.3?
+- **Código recibido:** no aplica; recibí un borrador de ADR en Markdown, no código de la aplicación.
+- **Dónde lo usé:** Parte H.3 del Lab 2, en `docs/adr/0002-arquitectura-como-prueba.md`.
+- **Propósito:** documentar por qué se usan contratos ejecutables para proteger la arquitectura, qué alternativas se consideraron y qué riesgos se aceptan.
+- **Qué hace:** propone una redacción para el contexto, las opciones, la decisión y sus consecuencias. Revisé el borrador y comprobé que coincide con la configuración de `pyproject.toml` y las evidencias E11a y E11b.
+- **Evidencia de ejecución:** `docs/adr/0002-arquitectura-como-prueba.md`; evidencias E11a y E11b en `docs/evidencias/lab2/`.

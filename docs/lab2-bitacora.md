@@ -146,5 +146,10 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Medición E10a: en cinco ejecuciones, las 33 pruebas de caracterización promediaron 7,251 s (219,7 ms por prueba); las 11 unitarias promediaron 0,041 s (3,7 ms por prueba).
     - Medición E10b: con `docker ps` vacío, las 11 pruebas unitarias pasaron en 0,51 s.
 
+    ### Parte H: arquitectura como prueba
+    - Añadí tres contratos de import-linter en `pyproject.toml`: orden de capas, dominio sin frameworks ni infraestructura y casos de uso sin dependencias tecnológicas.
+    - E11a demostró que los contratos detectan imports prohibidos directos y transitivos. También se rompe el contrato de aplicación porque `aplicacion.citas` importa `dominio.modelos`, que a su vez importa los módulos prohibidos.
+    - Retiré los imports temporales y E11b confirmó `3 kept, 0 broken`.
+    - Documenté en ADR-0002 la decisión de usar import-linter, las alternativas consideradas y el riesgo de excepciones injustificadas.
 
 ## Sesión 4 (Partes I y J)
