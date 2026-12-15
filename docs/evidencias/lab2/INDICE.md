@@ -14,3 +14,5 @@
 | E8 | Revisión de código con IA y auditoría | [E8_revision-ia.md](E8_revision-ia.md) | `ca58048` |  |
 | E10a | Medición de cinco ejecuciones con servicios activos | [E10a_20261215T133511Z.txt](E10a_20261215T133511Z.txt) | `5d69638` |  |
 | E10b | Suite unitaria con servicios apagados | [E10b_20261215T133724Z.txt](E10b_20261215T133724Z.txt) | `5d69638` |  |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261215T165129Z.txt](E11a_20261215T165129Z.txt) | `1e42ed4` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261215T165159Z.txt](E11b_20261215T165159Z.txt) | `1e42ed4` |  |
