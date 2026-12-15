@@ -1,0 +1,19 @@
+== EVIDENCIA E9 · alumno=E011 · repo=jcheca-main/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=2e8c6de · hora=2026-12-15T19:28:59Z
+== QUÉ DEMUESTRA: Historial de la refactorización y caracterización en verde
+== ORDEN: bash -c git log --oneline -n 10 -- src/citas_api; ls src/citas_api/servicio_citas.py 2>&1; pytest -m caracterizacion -q
+
+5bd8836 ci: gates G0, G1 y G2 del plan de ACS (#23)
+1e42ed4 refactor: separar citas-api en arquitectura hexagonal (#18)
+3567dda test/regresion sqli historial (#11)
+17f99b0 feat(dominio): módulo agenda para la refactorización
+98ac8bc hotfix horario hasta 19:30
+22b61df quitar espacios del teléfono también en el historial
+7899249 no permitir fines de semana
+4b5193f validar teléfono
+b3a06b4 historial de paciente
+6b825ee arreglo cancelar: 24h y SMS
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+.................................                                        [100%]
+33 passed, 11 deselected in 3.45s
+
+== CÓDIGO DE SALIDA: 0

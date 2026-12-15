@@ -93,10 +93,10 @@ El usuario del compañero revisor está pendiente de asignación por el profesor
 
 | Gate / estado | Criterio y umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|
-| G0 · En implantación (Lab 2) | Antes de cada commit: Ruff sin errores, cero secretos y cero contratos de arquitectura rotos. | Bloquea el commit. | Autor; hook local. | Salida de pre-commit, Ruff, Gitleaks e import-linter. |
-| G1 · En implantación (Lab 2) | En cada PR: build y pruebas pasan; Semgrep no encuentra la regla SQL prohibida; Trivy no informa vulnerabilidades altas o críticas abiertas. | Bloquea la fusión. | Autor y CI. | Checks y logs de GitHub Actions. |
-| G2 · En implantación (Lab 2) | En código nuevo: Sonar Way pasa; cobertura ≥80 %, duplicación ≤3 % y hotspots nuevos revisados. | Bloquea la fusión. | Autor y CI; revisor verifica. | Resultado del quality gate de SonarQube Cloud. |
-| G3 · En implantación (Lab 2) | Cada PR requiere una aprobación de CODEOWNER. | Bloquea la fusión. | Compañero revisor asignado. | Revisión aprobada y estado del ruleset. |
+| G0 · Implantado (Lab 2) | Antes de cada commit: Ruff sin errores, cero secretos y cero contratos de arquitectura rotos. | Bloquea el commit. | Autor y hooks locales. | `.pre-commit-config.yaml`; E12a y E12b. |
+| G1 · Implantado (Lab 2) | En cada PR: build y pruebas pasan; Semgrep no encuentra SQL construido con cadenas; Trivy no informa vulnerabilidades altas o críticas abiertas. | Bloquea la fusión. | Autor y CI. | `.github/workflows/calidad.yml`; `.semgrep/reservasalud.yml`; E13a, E13b y E14a. |
+| G2 · Implantado (Lab 2) | En código nuevo: Sonar Way pasa; cobertura ≥80 %, duplicación ≤3 % y hotspots nuevos revisados. | Bloquea la fusión. | Autor y CI. | Check de SonarQube Cloud; E13b. |
+| G3 · Adaptado por exención del profesor (Lab 2) | Cada PR debe dirigirse a `main`, estar actualizado y pasar los cuatro checks obligatorios. `CODEOWNERS` asigna la propiedad; aprobaciones obligatorias: 0 por exención docente. | Bloquea la fusión si falta un check o la rama no está actualizada. | Autor y CI. | `.github/CODEOWNERS`; ruleset `main protegida`; PR #23. |
 | G4 · Planificado (Lab 4; propuesta) | Se despliega solo una imagen firmada, con SBOM y cero vulnerabilidades críticas. | Bloquea el despliegue. | CI/CD y responsable de release. | Firma, SBOM, escaneo y despliegue GitOps. |
 | G5 · Planificado (Lab 3; propuesta) | El 100 % de los criterios de aceptación nuevos tiene pruebas; objetivo provisional de mutación ≥70 %. | Bloquea la fusión de funciones nuevas. | Autor y CI. | Resultados de pruebas y reporte de mutación. |
 | G6 · Planificado (Lab 5; propuesta) | El SLO de `POST /citas` cumple ≥99,5 % en la ventana acordada. | Pausa el despliegue si se incumple el SLO. | Tech Lead / responsable de fiabilidad. | Panel de SLI/SLO y reporte de despliegue. |
@@ -125,20 +125,21 @@ El usuario del compañero revisor está pendiente de asignación por el profesor
 
 | Métrica | Línea base `main` (2026-12-12) | `v1.0.0` |
 |---|---:|---:|
-| Líneas de código (SonarQube) | 622 | |
-| Rating de mantenibilidad | A | |
-| Incidencias de mantenibilidad | 10 | |
-| Deuda técnica | 89 min | |
-| Ratio de deuda técnica | 0,5 % | |
-| Vulnerabilidades | 9 | |
-| Security hotspots | 0 | |
-| Duplicación | 0,0 % | |
-| V(G) de `reservar` | 13 | |
-| V(G) de `cancelar` | 5 | |
-| Puntuación hotspot de `servicio_citas.py` | 240 | |
-| Concentración de cambios en `servicio_citas.py` (Marta Ruiz) | 80 % | |
-
-
+| Líneas de código (SonarQube) | 622 | 412 |
+| Rating de mantenibilidad | A | A |
+| Incidencias de mantenibilidad | 10 | 1 |
+| Deuda técnica | 89 min | 5 min |
+| Ratio de deuda técnica | 0,5 % | 0,0 % |
+| Vulnerabilidades | 9 | 1 |
+| Security hotspots | 0 | 0 |
+| Duplicación | 0,0 % | 0,0 % |
+| V(G) de reservar | 13 | 3 (`ReservarCita.__call__`) |
+| V(G) de cancelar | 5 | 2 (`CancelarCita.__call__`) |
+| Puntuación hotspot de `servicio_citas.py` | 240 | No aplica: módulo retirado |
+| Concentración de cambios en `servicio_citas.py` (Marta Ruiz) | 80 % | No aplica: módulo retirado |
+| V(G) máxima con Ruff C901 | 13 | 8 (`validar_solicitud`) |
+| Pruebas automatizadas | 1 | 44 (33 de caracterización y 11 unitarias) |
+| Cobertura de pruebas (SonarQube) | — | 99,3 % |
 ## 13. Riesgos  ·  Lab 2
 <!-- Riesgos de calidad identificados, probabilidad, impacto y mitigación. -->
 

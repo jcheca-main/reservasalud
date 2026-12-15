@@ -1,0 +1,9 @@
+== EVIDENCIA E9 · alumno=E011 · repo=jcheca-main/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=2e8c6de · hora=2026-12-15T19:27:59Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio heredado
+== ORDEN: bash -c git log --oneline main..HEAD; ls src/citas_api/servicio_citas.py 2>&1; pytest -m caracterizacion -q
+
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+.................................                                        [100%]
+33 passed, 11 deselected in 3.49s
+
+== CÓDIGO DE SALIDA: 0
