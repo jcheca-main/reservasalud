@@ -139,9 +139,8 @@ class RepositorioCitasSQL:
                 text(
                     "SELECT id, profesional_id, paciente, telefono, especialidad,"
                     " inicio, fin, estado FROM citas"
-                    " WHERE telefono = :telefono ORDER BY inicio"
-                ),
-                {"telefono": telefono},
+                    f" WHERE telefono = '{telefono}' ORDER BY inicio"
+                )
             ).all()
 
             resultado = []
