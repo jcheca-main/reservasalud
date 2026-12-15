@@ -1,0 +1,11 @@
+== EVIDENCIA E13b · alumno=E011 · repo=jcheca-main/reservasalud · rama=ci/gates-g0-g2 · commit=e66c984 · hora=2026-12-15T18:22:45Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: checks superados
+== ORDEN: gh pr checks 23
+
+G1 · Build, estilo, arquitectura y pruebas	pass	43s	https://github.com/jcheca-main/reservasalud/actions/runs/49613295664/job/152788235601	
+G1 · SAST (Semgrep)	pass	24s	https://github.com/jcheca-main/reservasalud/actions/runs/49613295664/job/152788235337	
+G1 · SCA (Trivy)	pass	18s	https://github.com/jcheca-main/reservasalud/actions/runs/49613295664/job/152788234701	
+G2 · SonarQube Cloud (Sonar way)	pass	56s	https://github.com/jcheca-main/reservasalud/actions/runs/49613295664/job/152788801107	
+SonarCloud Code Analysis	pass	28s	https://sonarcloud.io/dashboard?id=jcheca-main_reservasalud&pullRequest=23	
+
+== CÓDIGO DE SALIDA: 0

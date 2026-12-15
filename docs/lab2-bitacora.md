@@ -160,4 +160,4 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - En la PR #23, Build, Semgrep, SonarQube y SonarCloud pasaron. Trivy bloqueó el cambio al detectar cuatro vulnerabilidades altas en `python-multipart==0.0.17`; guardé el resultado como E13a.
     - Comprobé que el código no usa `python-multipart` y que ningún paquete instalado depende de él. Lo eliminé de `requirements.in`, regeneré `requirements.txt` y desinstalé el paquete.
     - Después de retirarlo, la suite completa pasó: 44 pruebas en 3,52 s. Documenté la decisión en ADR-0003.
-    - La PR #23 sigue abierta mientras se comprueba que Trivy pasa tras el cambio.
+    - Tras eliminar la dependencia, los cinco checks de la PR #23 pasaron; guardé el resultado como E13b.
