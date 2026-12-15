@@ -21,4 +21,19 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Propósito:** entender y completar la práctica paso a paso.
 - **Qué hace:** desglosa las instrucciones, explica los comandos y ayuda a interpretar sus salidas. Yo revisé y ejecuté los comandos.
 - **Evidencia de ejecución:** no aplica; fue tutoría, sin código generado para la aplicación.
+
+
+
+## Entrada 2
+
+- **Herramienta:** ChatGPT/Codex.
+- **Prompt (literal, copiado tal cual):** Necesito que me aydues a redactar esta parte, no se como hacerlo perfectamente.
+- **Código recibido:** no aplica; recibí un borrador en Markdown, no código de la aplicación.
+- **Dónde lo usé:** Parte F.1 del Lab 2, en `docs/revision-estructural.md`.
+- **Propósito:** preparar observaciones estructurales sobre el servicio heredado.
+- **Qué hace:** propone code smells, principios afectados y comentarios con Conventional Comments; debo revisarlos y contrastarlos con el código.
+- **Evidencia de ejecución:** `docs/revision-estructural.md`.
+
+
+
 -->
