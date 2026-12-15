@@ -25,3 +25,4 @@
 | E12b-inicial | Intento inicial detenido por Ruff antes de import-linter | [E12b_20261215T184710Z.txt](E12b_20261215T184710Z.txt) | `5bd8836` |  |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261215T185015Z.txt](E12b_20261215T185015Z.txt) | `5bd8836` |  |
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261215T190741Z.txt](E14a_20261215T190741Z.txt) | `869f73b` | [Ejecución 49622365904](https://github.com/jcheca-main/reservasalud/actions/runs/49622365904) |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261215T212149Z.txt](E15_20261215T212149Z.txt) | `15e158b` | [Release v1.0.0](https://github.com/jcheca-main/reservasalud/releases/tag/v1.0.0) |

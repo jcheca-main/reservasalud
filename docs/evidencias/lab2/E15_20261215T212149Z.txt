@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E011 · repo=jcheca-main/reservasalud · rama=main · commit=15e158b · hora=2026-12-15T21:21:49Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/jcheca-main/reservasalud/releases/assets/887201714","contentType":"application/x-gtar","createdAt":"2026-12-15T21:21:35Z","digest":"sha256:55e80bb812e0e0c6f93863a1ae48176c2ad86ce86024dc48b22040e3d1fa1df5","downloadCount":0,"id":"RA_kwDOWQ10w8404Z-y","label":"","name":"evidencias-lab2-E011.tar.gz","size":10698,"state":"uploaded","updatedAt":"2026-12-15T21:21:36Z","url":"https://github.com/jcheca-main/reservasalud/releases/download/v1.0.0/evidencias-lab2-E011.tar.gz"},{"apiUrl":"https://api.github.com/repos/jcheca-main/reservasalud/releases/assets/887201713","contentType":"application/octet-stream","createdAt":"2026-12-15T21:21:35Z","digest":"sha256:3759e3f55d2badaa4ce4d1bdb6b48e285ceba5e91b6bf39a26d54532f4b4eab3","downloadCount":0,"id":"RA_kwDOWQ10w8404Z-x","label":"","name":"evidencias-lab2-E011.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-15T21:21:36Z","url":"https://github.com/jcheca-main/reservasalud/releases/download/v1.0.0/evidencias-lab2-E011.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/jcheca-main/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
