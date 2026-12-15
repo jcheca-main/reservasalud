@@ -1,0 +1,9 @@
+== EVIDENCIA E10b · alumno=E011 · repo=jcheca-main/reservasalud · rama=refactor/puertos-adaptadores · commit=5d69638 · hora=2026-12-15T13:37:24Z
+== QUÉ DEMUESTRA: Suite unitaria con servicios apagados
+== ORDEN: bash -c docker ps; python -m pytest -q -m "not caracterizacion"
+
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+...........                                                              [100%]
+11 passed, 33 deselected in 0.51s
+
+== CÓDIGO DE SALIDA: 0

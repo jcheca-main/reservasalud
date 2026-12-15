@@ -143,8 +143,8 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Creé la raíz de composición de la API para poder inyectar dependencias reales o dobles de prueba y traducir errores del dominio a respuestas HTTP.
     - Retiré `servicio_citas.py` después de pasar las 33 pruebas de caracterización.
     - Añadí pruebas unitarias con repositorio en memoria, notificador espía y reloj fijo. Pasan 11 pruebas, incluidas las traducciones HTTP 404 y 422.
-    - Medición E10a: en cinco ejecuciones, las 33 pruebas de caracterización promediaron 8,966 s (271,7 ms por prueba); las 11 unitarias promediaron 0,040 s (3,6 ms por prueba).
-    - Medición E10b: con `docker ps` vacío, las 11 pruebas unitarias pasaron en 0,99 s.
+    - Medición E10a: en cinco ejecuciones, las 33 pruebas de caracterización promediaron 7,251 s (219,7 ms por prueba); las 11 unitarias promediaron 0,041 s (3,7 ms por prueba).
+    - Medición E10b: con `docker ps` vacío, las 11 pruebas unitarias pasaron en 0,51 s.
 
 
 ## Sesión 4 (Partes I y J)
