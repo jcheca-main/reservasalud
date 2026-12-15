@@ -162,3 +162,9 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Después de retirarlo, la suite completa pasó: 44 pruebas en 3,52 s. Documenté la decisión en ADR-0003.
     - Tras eliminar la dependencia, los cinco checks de la PR #23 pasaron; guardé el resultado como E13b.
     - Añadí `.github/CODEOWNERS` con `@jcheca-main` como propietario. Por indicación del profesor, no activé aprobaciones obligatorias de un revisor; el ruleset mantiene la protección mediante PR.
+
+    ### Parte I.6: pruebas de fuego
+    - E12a: Gitleaks bloqueó el token falso generado para la prueba.
+    - E12b: el primer intento fue detenido por Ruff antes de llegar a import-linter; en el segundo, import-linter bloqueó el import prohibido tanto en dominio como en aplicación por la dependencia transitiva.
+    - E14a: Semgrep detectó `semgrep.sql-construida-con-cadenas`. Build también falló y Sonar se omitió en esta PR temporal; la cerré sin fusionarla.
+    - El ruleset activo exige PR, rama actualizada y los cuatro checks de G1/G2. Por exención del profesor, las aprobaciones obligatorias siguen en 0; por tanto, no realicé E14b/E14c ni afirmo que se haya probado el bloqueo por falta de aprobación.
