@@ -69,9 +69,7 @@ def test_historial_ordenado_muestra_el_estado_de_cada_cita(cliente):
     historial = cliente.get("/pacientes/600111222/citas")
 
     assert cancelacion.status_code == 204
-    assert [cita["inicio"] for cita in historial.json()] == [
-        cita["inicio"] for cita in citas
-    ]
+    assert [cita["inicio"] for cita in historial.json()] == [cita["inicio"] for cita in citas]
     assert [cita["estado"] for cita in historial.json()] == [
         "activa",
         "cancelada",

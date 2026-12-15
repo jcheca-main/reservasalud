@@ -15,8 +15,7 @@ from citas_api.dominio.errores import (
     SinDisponibilidad,
 )
 from citas_api.dominio.modelos import Cita, Profesional
-from tests.unit.dobles import NotificadorEspia, RepositorioEnMemoria, RelojFijo
-
+from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
 
 AHORA = datetime(2026, 11, 23, 9, 0)  # lunes
 LUNES_10 = "2026-11-30T10:00:00"
@@ -113,9 +112,7 @@ def test_cancelar_cita_pasada_lanza_error_y_no_notifica(repo, espia):
         pytest.param(-1, False, id="23-horas-59-minutos"),
     ],
 )
-def test_cancelar_limite_de_24_horas(
-    repo, espia, minutos_sobre_24_horas, permitida
-):
+def test_cancelar_limite_de_24_horas(repo, espia, minutos_sobre_24_horas, permitida):
     inicio = AHORA + timedelta(hours=24, minutes=minutos_sobre_24_horas)
     cita = _guardar_cita(repo, inicio)
     cancelar = CancelarCita(repo, espia, RelojFijo(AHORA))

@@ -109,7 +109,7 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - La prueba de SQL mostró que una consulta manipulada al historial devuelve las citas de los tres pacientes de prueba. SonarQube la marca Security/Blocker. Se creó un borrador privado del aviso con severidad High, sin publicarlo.
     - E4 y E5 están guardadas en esta rama; quedan pendientes de commit y PR.
 
-    
+
 ## Sesión 2 (Partes D a F)
 
     ### Parte D: Plan de ACS y decisión arquitectónica
