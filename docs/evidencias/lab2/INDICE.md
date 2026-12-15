@@ -16,3 +16,4 @@
 | E10b | Suite unitaria con servicios apagados | [E10b_20261215T133724Z.txt](E10b_20261215T133724Z.txt) | `5d69638` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261215T165129Z.txt](E11a_20261215T165129Z.txt) | `1e42ed4` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261215T165159Z.txt](E11b_20261215T165159Z.txt) | `1e42ed4` |  |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261215T175356Z.txt](E13a_20261215T175356Z.txt) | `e929f40` | [Ejecución 49607593135](https://github.com/jcheca-main/reservasalud/actions/runs/49607593135) |

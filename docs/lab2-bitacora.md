@@ -153,3 +153,11 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
     - Documenté en ADR-0002 la decisión de usar import-linter, las alternativas consideradas y el riesgo de excepciones injustificadas.
 
 ## Sesión 4 (Partes I y J)
+
+    ### Parte I: gates G0, G1 y G2
+    - Activé G0 con pre-commit. La primera ejecución corrigió formato y finales de línea; la segunda pasó todos los hooks, incluido import-linter.
+    - Configuré Semgrep, el workflow de GitHub Actions y SonarQube Cloud. Guardé el token de Sonar como secreto `SONAR_TOKEN` del repositorio.
+    - En la PR #23, Build, Semgrep, SonarQube y SonarCloud pasaron. Trivy bloqueó el cambio al detectar cuatro vulnerabilidades altas en `python-multipart==0.0.17`; guardé el resultado como E13a.
+    - Comprobé que el código no usa `python-multipart` y que ningún paquete instalado depende de él. Lo eliminé de `requirements.in`, regeneré `requirements.txt` y desinstalé el paquete.
+    - Después de retirarlo, la suite completa pasó: 44 pruebas en 3,52 s. Documenté la decisión en ADR-0003.
+    - La PR #23 sigue abierta mientras se comprueba que Trivy pasa tras el cambio.

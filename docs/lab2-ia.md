@@ -43,3 +43,14 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Propósito:** documentar por qué se usan contratos ejecutables para proteger la arquitectura, qué alternativas se consideraron y qué riesgos se aceptan.
 - **Qué hace:** propone una redacción para el contexto, las opciones, la decisión y sus consecuencias. Revisé el borrador y comprobé que coincide con la configuración de `pyproject.toml` y las evidencias E11a y E11b.
 - **Evidencia de ejecución:** `docs/adr/0002-arquitectura-como-prueba.md`; evidencias E11a y E11b en `docs/evidencias/lab2/`.
+
+
+## Entrada 4
+
+- **Herramienta:** ChatGPT/Codex.
+- **Prompt (literal, copiado tal cual):** No tengo ni idea de como hacer la Parte I, me puedes ayudar para poder realizarla.
+- **Código recibido:** no aplica; recibí un borrador de ADR en Markdown, no código de la aplicación.
+- **Dónde lo usé:** Parte I.4 del Lab 2, en `docs/adr/0003-eliminar-python-multipart.md`.
+- **Propósito:** documentar la decisión de retirar una dependencia no utilizada que Trivy identificó con vulnerabilidades altas.
+- **Qué hace:** propone el contexto, las opciones, la decisión y sus consecuencias. Contrasté el borrador con la búsqueda de usos en `src/`, el resultado de Trivy y las pruebas.
+- **Evidencia de ejecución:** `docs/adr/0003-eliminar-python-multipart.md` y `docs/evidencias/lab2/E13a_20261215T175356Z.txt`.
